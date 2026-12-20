@@ -44,6 +44,8 @@ window.DUOCORE_CONFIG = {
     "https://www.roblox.com/games/101835879420322/Build-a-Go-Kart-Track",
     "https://www.roblox.com/games/99595206014058/Jump-To-Steal-Phonks",
     "https://www.roblox.com/games/76413295757565/1-Dance-Battle-Evolution",
+    "https://www.roblox.com/games/86572984511049/Build-a-Bike-Park",
+    "https://www.roblox.com/games/81719261096515/1-Boxing-Battle-Evolution",
   ],
 
   // Default ordering of the games grid: "playing" | "visits" | "newest" | "config"
