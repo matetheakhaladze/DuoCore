@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edit DuoCore</title><link rel="icon" href="/assets/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root { color-scheme: dark; --bg: #08080a; --panel: #131317; --line: rgb(255 255 255 / .13); --text: #f4f4f6; --muted: #a3a3ad; }
+html { font-size: max(100%, min(.9vw, 1.6vh)); } * { box-sizing: border-box; } body { margin: 0; background: var(--bg); color: var(--text); font: 1rem/1.5 "Mona Sans", system-ui, sans-serif; }
+main { width: min(47.5rem, 100% - 2.5rem); margin: 0 auto 7.5rem; }
+header { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 1rem; padding: 1.125rem 0; background: var(--bg); }
+header img { height: 1.5rem; } #status { margin-left: auto; color: var(--muted); font-size: .9375rem; } #status.bad { color: #ff8f8f; }
+a { color: inherit; } h1 { font-size: 2.125rem; font-stretch: 116%; letter-spacing: -.03em; line-height: 1.1; margin: 1.75rem 0 .5rem; }
+h2 { font-size: 1.375rem; font-stretch: 112%; letter-spacing: -.02em; margin: 3.5rem 0 .875rem; } p { margin: 0; color: var(--muted); }
+label { display: block; font-size: .9375rem; margin-bottom: .5rem; color: var(--muted); }
+input { width: 100%; height: 3rem; padding: 0 1rem; border: 1px solid var(--line); border-radius: .75rem; background: var(--panel); color: var(--text); font: inherit; }
+input::placeholder { color: #8b8b96; } :focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+form { display: grid; grid-template-columns: 1fr auto; gap: .625rem; } form label { grid-column: 1/-1; margin: 0; }
+button { font: inherit; font-weight: 600; cursor: pointer; border: 0; border-radius: 6.1875rem; height: 3rem; padding: 0 1.5rem; background: var(--text); color: #0b0b0d; } button:disabled { opacity: .5; cursor: wait; }
+.err { grid-column: 1/-1; color: #ff8f8f; font-size: .9375rem; } .err:empty { display: none; }
+ul { list-style: none; margin: .875rem 0 0; padding: 0; }
+li { display: grid; grid-template-columns: 3rem minmax(0, 1fr) auto auto; gap: .875rem; align-items: center; padding: .625rem 0; }
+li img { width: 3rem; height: 3rem; border-radius: .75rem; background: var(--panel); } .who img { border-radius: 50%; }
+li b { display: block; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } li small { color: var(--muted); font-size: .875rem; }
+li input { width: 13.125rem; height: 2.625rem; } .tools { display: flex; }
+.tools button { background: none; color: var(--muted); height: 2.625rem; padding: 0 .625rem; font-weight: 500; font-size: .9375rem; } .tools button:hover { color: var(--text); } .tools button:disabled { opacity: .25; cursor: default; }
+@media (max-width: 600px) { li { grid-template-columns: 3rem minmax(0, 1fr) auto; } li input { grid-column: 2/-1; grid-row: 2; width: 100%; } }
+</style>
+</head>
+<body><main>
+<header><img src="/assets/logo-mark.png" alt="DuoCore"><a href="/" target="_blank">View site</a><span id="status" role="status"></span></header>
+<h1>Paste a link. That's it.</h1>
+<p>Names, art, avatars, player counts and visits come from Roblox. Changes save as you make them.</p>
+<div id="sections"></div>
+</main>
+<script type="module">
+const $ = (s, r = document) => r.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const get = async (u, o) => { const r = await fetch(u, o), d = await r.json(); if (!r.ok) throw new Error(d.error); return d; };
+const idOf = (link) => Number(String(link).match(/(?:games|users)\/(\d+)/)?.[1] ?? link);
+const status = (t, bad) => { $("#status").textContent = t; $("#status").classList.toggle("bad", !!bad); };
+const SECTIONS = [
+  { key: "games", title: "Games", kind: "game", label: "Roblox game link", hint: "https://www.roblox.com/games/..." },
+  { key: "team", title: "Team", kind: "person", label: "Roblox profile link or username", hint: "https://www.roblox.com/users/.../profile", role: true },
+  { key: "partners", title: "Partners", kind: "person", label: "Roblox profile link or username", hint: "https://www.roblox.com/users/.../profile" },
+];
+const content = await get("/content.json");
+const live = await get("/api/live").catch(() => get("/snapshot.json"));
+const games = new Map(live.games.map((g) => [g.placeId, g])), people = new Map(live.people.map((p) => [p.userId, p]));
+
+let saving = Promise.resolve();
+const save = () => (saving = saving.then(async () => {
+  status("Saving");
+  try { await get("/api/content", { method: "PUT", headers: { "content-type": "application/json" }, body: JSON.stringify(content) }); status("Saved"); }
+  catch (e) { status(`Not saved: ${e.message}`, true); }
+}));
+const linkOf = (x) => x.profile ?? x;
+
+function draw(s) {
+  const list = content[s.key], ul = $(`#${s.key} ul`);
+  ul.innerHTML = list.map((x, i) => {
+    const d = (s.kind === "game" ? games : people).get(idOf(linkOf(x)));
+    const title = d ? d.displayName ?? d.name : linkOf(x);
+    const sub = !d ? "No data from Roblox yet" : s.kind === "game" ? `${d.playing.toLocaleString("en-US")} playing` : `@${d.name}`;
+    return `<li data-i="${i}" class="${s.kind === "game" ? "" : "who"}"><img src="${esc(d?.icon ?? d?.head ?? "")}" alt=""><div><b>${esc(title)}</b><small>${esc(sub)}</small></div>
+      ${s.role ? `<input value="${esc(x.role)}" placeholder="Role" aria-label="Role for ${esc(title)}" maxlength="60">` : "<span></span>"}
+      <div class="tools">${s.kind === "game" ? "" : `<button data-do="up" ${i ? "" : "disabled"} aria-label="Move ${esc(title)} up">Up</button>`}<button data-do="remove" aria-label="Remove ${esc(title)}">Remove</button></div></li>`;
+  }).join("");
+}
+for (const s of SECTIONS) {
+  const el = document.createElement("section");
+  el.id = s.key;
+  el.innerHTML = `<h2>${s.title}</h2><form><label for="in-${s.key}">${s.label}</label><input id="in-${s.key}" placeholder="${s.hint}" autocomplete="off" required><button>Add</button><span class="err" role="alert"></span></form><ul></ul>`;
+  $("#sections").append(el);
+  draw(s);
+  const form = $("form", el), input = $("input", form), err = $(".err", form), add = $("button", form);
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault(); err.textContent = ""; add.disabled = true; add.textContent = "Checking";
+    try {
+      const r = await get(`/api/lookup?kind=${s.kind}&q=${encodeURIComponent(input.value)}`);
+      if (content[s.key].some((x) => idOf(linkOf(x)) === idOf(r.link))) throw new Error("That one is already on the list.");
+      if (r.game) games.set(r.game.placeId, r.game); else people.set(r.person.userId, r.person);
+      content[s.key].push(s.kind === "game" ? r.link : { profile: r.link, role: s.role ? "" : "Partner" });
+      input.value = ""; draw(s); save();
+      if (s.role) $("li:last-child input", el).focus();
+    } catch (e) { err.textContent = e.message; }
+    add.disabled = false; add.textContent = "Add";
+  });
+  $("ul", el).addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    const list = content[s.key], i = Number(b.closest("li").dataset.i);
+    if (b.dataset.do === "remove") list.splice(i, 1); else list.splice(i - 1, 0, ...list.splice(i, 1));
+    draw(s); save();
+  });
+  $("ul", el).addEventListener("change", (e) => { content[s.key][Number(e.target.closest("li").dataset.i)].role = e.target.value.trim(); save(); });
+}
+</script>
+</body></html>

@@ -1,9 +1,12 @@
-# Netlify — static deploy of the public/ folder (no server; the page uses the public Roblox proxy).
-# In Netlify: Add new site → Import from Git (or drag the public/ folder onto the dashboard).
-# Then Domain management → Add domain → duocore.org.
+# Netlify publishes public/ and runs netlify/functions/live.mjs for the live Roblox data.
+# The build refreshes the saved numbers. If Roblox is down, the committed ones are used.
 [build]
   publish = "public"
-  command = ""
+  command = "node scripts/snapshot.mjs || true"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "22"
 
 [[headers]]
   for = "/*"

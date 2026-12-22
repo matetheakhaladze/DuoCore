@@ -1,0 +1,82 @@
+{
+  "studio": {
+    "name": "DuoCore",
+    "heroTitle": "We build games players come back to.",
+    "heroText": "DuoCore is an independent Roblox studio that designs, launches and scales simulator and tycoon experiences for millions of players.",
+    "discord": "https://discord.gg/Mq3B4D9yR",
+    "email": "",
+    "robloxGroup": "https://www.roblox.com/groups/809589923",
+    "copyright": "© 2026 DuoCore. All Rights Reserved."
+  },
+  "about": {
+    "heading": "Built by players, for players.",
+    "paragraphs": [
+      "DuoCore is a Roblox game development studio focused on fast, satisfying progression games, from incremental simulators to build-and-earn tycoons.",
+      "We design, build, launch and operate every title in-house, then keep it growing with regular updates driven by what our players actually do."
+    ],
+    "pillars": [
+      {
+        "icon": "gamepad",
+        "title": "Original games",
+        "text": "We ship our own IP, from +1 evolution games to build-and-rob tycoons, and keep every title updated."
+      },
+      {
+        "icon": "chart",
+        "title": "Data-driven updates",
+        "text": "Live player counts, retention and community feedback decide what we build next, not guesswork."
+      },
+      {
+        "icon": "users",
+        "title": "Community first",
+        "text": "Our Discord is where players get sneak peeks, codes and a direct line to the team."
+      }
+    ]
+  },
+  "games": [
+    "https://www.roblox.com/games/117973914120837/1-Dumpling-SMASH-Walls",
+    "https://www.roblox.com/games/91612721209638/Build-an-ASMR-Obby",
+    "https://www.roblox.com/games/134686612080002/1-Phonk-Per-Step",
+    "https://www.roblox.com/games/104809044319701/1-Phonk-Evolution",
+    "https://www.roblox.com/games/136909593741656/1-Soccer-Player-Evolution",
+    "https://www.roblox.com/games/73186227660997/Build-a-Bank-and-Rob",
+    "https://www.roblox.com/games/101835879420322/Build-a-Go-Kart-Track",
+    "https://www.roblox.com/games/99595206014058/Jump-To-Steal-Phonks",
+    "https://www.roblox.com/games/76413295757565/1-Dance-Battle-Evolution",
+    "https://www.roblox.com/games/86572984511049/Build-a-Bike-Park",
+    "https://www.roblox.com/games/81719261096515/1-Boxing-Battle-Evolution"
+  ],
+  "gamesSort": "playing",
+  "team": [
+    {
+      "profile": "https://www.roblox.com/users/1798787212/profile",
+      "role": "Founder"
+    },
+    {
+      "profile": "https://www.roblox.com/users/2783542309/profile",
+      "role": "CEO"
+    },
+    {
+      "profile": "https://www.roblox.com/users/3527246864/profile",
+      "role": "Senior Project Manager"
+    },
+    {
+      "profile": "https://www.roblox.com/users/746363517/profile",
+      "role": "Lead Producer"
+    }
+  ],
+  "partners": [
+    {
+      "profile": "https://www.roblox.com/users/1274298561/profile",
+      "role": "Partner"
+    },
+    {
+      "profile": "https://www.roblox.com/users/1586051184/profile",
+      "role": "Partner"
+    },
+    {
+      "profile": "https://www.roblox.com/users/953023612/profile",
+      "role": "Partner"
+    }
+  ],
+  "refreshSeconds": 60
+}

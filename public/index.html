@@ -2,212 +2,149 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>DuoCore | Roblox Game Studio</title>
   <meta name="description" content="DuoCore is an independent Roblox game studio building simulator and tycoon experiences played by millions.">
-  <meta name="theme-color" content="#07070a">
+  <meta name="theme-color" content="#08080a">
   <meta property="og:title" content="DuoCore | Roblox Game Studio">
   <meta property="og:description" content="We build games players come back to. Simulators and tycoons played by millions on Roblox.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://duocore.org/">
   <meta property="og:site_name" content="DuoCore">
   <meta property="og:image" content="https://duocore.org/assets/og-image.png">
-  <meta property="og:image:secure_url" content="https://duocore.org/assets/og-image.png">
-  <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="DuoCore, a Roblox game studio">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="DuoCore | Roblox Game Studio">
-  <meta name="twitter:description" content="We build games players come back to. Simulators and tycoons played by millions on Roblox.">
-  <meta name="twitter:image" content="https://duocore.org/assets/og-image.png">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/logo-512.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://tr.rbxcdn.com">
+  <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <a class="skip-link" href="#games">Skip to games</a>
+  <a class="skip" href="#games">Skip to games</a>
 
-  <!-- ================= NAVBAR ================= -->
+  <svg hidden>
+    <symbol id="i-discord" viewBox="0 0 24 24"><path d="M19.27 5.33A16.4 16.4 0 0 0 15.2 4l-.2.4a15 15 0 0 1 3.7 1.9 13 13 0 0 0-13.4 0 15 15 0 0 1 3.7-1.9L8.8 4a16.4 16.4 0 0 0-4.07 1.33C2.1 9.2 1.4 12.98 1.75 16.7a16.5 16.5 0 0 0 5 2.53l1.06-1.45a10.7 10.7 0 0 1-1.68-.81l.4-.31a11.8 11.8 0 0 0 10.94 0l.4.31c-.54.32-1.1.6-1.68.81l1.06 1.45a16.5 16.5 0 0 0 5-2.53c.42-4.32-.7-8.06-2.98-11.37ZM8.68 14.4c-.98 0-1.8-.9-1.8-2.02s.8-2.02 1.8-2.02 1.8.91 1.8 2.02c0 1.12-.8 2.02-1.8 2.02Zm6.64 0c-.98 0-1.8-.9-1.8-2.02s.8-2.02 1.8-2.02 1.8.91 1.8 2.02c0 1.12-.8 2.02-1.8 2.02Z"/></symbol>
+    <symbol id="i-roblox" viewBox="0 0 24 24"><path d="M5.16 2 2 18.84 18.84 22 22 5.16 5.16 2Zm8.9 13.04-5.1-1.27 1.27-5.1 5.1 1.27-1.27 5.1Z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm1 3.2V17h16V8.2l-8 5-8-5ZM4 7l8 5 8-5H4Z"/></symbol>
+    <symbol id="i-gamepad" viewBox="0 0 24 24"><path d="M7 6h10a5 5 0 0 1 5 5v2a5 5 0 0 1-5 5h-1.5l-1.2-2H9.7l-1.2 2H7a5 5 0 0 1-5-5v-2a5 5 0 0 1 5-5Zm1 4H6.5v1.5H5v1h1.5V14H8v-1.5h1.5v-1H8V10Zm8 .5a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm2 2a1 1 0 1 0 0 2 1 1 0 0 0 0-2Z"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 19h16v2H2V3h2v16Zm3-2V11h3v6H7Zm5 0V6h3v11h-3Zm5 0v-4h3v4h-3Z"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-3.3 0-7 1.7-7 4v2h14v-2c0-2.3-3.7-4-7-4Zm7.5-2a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm0 2c-.6 0-1.2.1-1.7.2 1.6 1 2.7 2.4 2.7 3.8v2H22v-2c0-2.2-3.4-4-5.5-4Z"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3 6.6 7 .8-5.2 4.8 1.4 7.1L12 17.8 5.8 21.3l1.4-7.1L2 9.4l7-.8L12 2Z"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M12 5c5 0 9.3 3.1 11 7-1.7 3.9-6 7-11 7S2.7 15.9 1 12c1.7-3.9 6-7 11-7Zm0 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm0 2.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Z"/></symbol>
+    <symbol id="i-thumb" viewBox="0 0 24 24"><path d="M2 10h4v11H2V10Zm20 1a2 2 0 0 0-2-2h-5.3l.9-4.3a1.5 1.5 0 0 0-.4-1.4L14.2 2 8.6 8.2A2 2 0 0 0 8 9.6V19a2 2 0 0 0 2 2h7.4a2 2 0 0 0 1.9-1.4l2.6-7.3a2 2 0 0 0 .1-.6V11Z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4.5v15L19 12 6 4.5Z"/></symbol>
+    <symbol id="i-verified" viewBox="0 0 24 24"><path d="M12 1.5 14.8 4l3.7-.4 1 3.6 3.2 1.9-1.5 3.4 1.5 3.4-3.2 1.9-1 3.6-3.7-.4L12 22.5 9.2 20l-3.7.4-1-3.6-3.2-1.9 1.5-3.4L1.3 9l3.2-1.9 1-3.6 3.7.4L12 1.5Zm-1.4 13.9 6-6-1.4-1.4-4.6 4.6-2.2-2.2-1.4 1.4 3.6 3.6Z"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 3h7v7h-2V6.4l-8.3 8.3-1.4-1.4L17.6 5H14V3ZM5 5h6v2H7v10h10v-4h2v6H5V5Z"/></symbol>
+  </svg>
+
   <header class="nav" id="nav">
-    <div class="container nav__inner">
-      <a class="brand" href="#home" aria-label="DuoCore home">
-        <img class="brand__mark" src="assets/logo-mark.png" alt="" width="661" height="390">
-        <span class="brand__name" data-studio-name>DuoCore</span>
-      </a>
-
-      <nav class="nav__links" id="navLinks" aria-label="Primary">
-        <a href="#home" data-nav="home">Home</a>
-        <a href="#about" data-nav="about">About</a>
-        <a href="#games" data-nav="games">Games</a>
-        <a href="#contact" data-nav="contact">Contact</a>
-        <a class="btn btn--discord btn--sm nav__discord" href="#" data-discord target="_blank" rel="noopener">
-          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.27 5.33A16.4 16.4 0 0 0 15.2 4l-.2.4a15 15 0 0 1 3.7 1.9 13 13 0 0 0-13.4 0 15 15 0 0 1 3.7-1.9L8.8 4a16.4 16.4 0 0 0-4.07 1.33C2.1 9.2 1.4 12.98 1.75 16.7a16.5 16.5 0 0 0 5 2.53l1.06-1.45a10.7 10.7 0 0 1-1.68-.81l.4-.31a11.8 11.8 0 0 0 10.94 0l.4.31c-.54.32-1.1.6-1.68.81l1.06 1.45a16.5 16.5 0 0 0 5-2.53c.42-4.32-.7-8.06-2.98-11.37ZM8.68 14.4c-.98 0-1.8-.9-1.8-2.02s.8-2.02 1.8-2.02 1.8.91 1.8 2.02c0 1.12-.8 2.02-1.8 2.02Zm6.64 0c-.98 0-1.8-.9-1.8-2.02s.8-2.02 1.8-2.02 1.8.91 1.8 2.02c0 1.12-.8 2.02-1.8 2.02Z"/></svg>
-          Discord
-        </a>
+    <div class="wrap nav__in">
+      <a class="brand" href="#home" aria-label="DuoCore home"><img src="assets/logo-mark.png" alt="" width="661" height="390"><span data-name>DuoCore</span></a>
+      <nav class="nav__links" id="links" aria-label="Primary">
+        <a href="#home">Home</a><a href="#about">About</a><a href="#games">Games</a><a href="#contact">Contact</a>
+        <a class="btn btn--discord btn--sm" data-discord target="_blank" rel="noopener"><svg><use href="#i-discord"/></svg>Discord</a>
       </nav>
-
-      <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
-        <span></span><span></span><span></span>
-      </button>
+      <button class="nav__toggle" id="toggle" aria-label="Open menu" aria-expanded="false" aria-controls="links"><span></span><span></span></button>
     </div>
   </header>
+  <div id="top-mark" aria-hidden="true"></div>
 
   <main>
-    <!-- ================= HERO ================= -->
     <section class="hero" id="home">
-      <div class="hero__bg" aria-hidden="true">
-        <div class="collage" id="collage"></div>
-        <div class="hero__glow hero__glow--a"></div>
-        <div class="hero__glow hero__glow--b"></div>
-      </div>
-
-      <div class="container hero__inner">
-        <div class="hero__content">
-          <h1 class="hero__title reveal-load" style="--d:0ms" data-hero-title>We build games players come back to.</h1>
-          <p class="hero__text reveal-load" style="--d:90ms" data-hero-text></p>
-          <div class="hero__actions reveal-load" style="--d:180ms">
-            <a class="btn btn--primary" href="#games">Explore our games <span class="arrow">→</span></a>
-            <a class="btn btn--ghost" href="#" data-discord target="_blank" rel="noopener">Join our Discord</a>
+      <div class="wall" aria-hidden="true"><div class="wall__plane" id="wall"></div></div>
+      <div class="wrap hero__in">
+        <div class="hero__copy">
+          <h1 data-hero-title>We build games players come back to.</h1>
+          <p data-hero-text></p>
+          <div class="actions">
+            <a class="btn btn--primary" href="#games">Explore our games</a>
+            <a class="btn btn--ghost" data-discord target="_blank" rel="noopener">Join our Discord</a>
           </div>
         </div>
-
-        <div class="stats reveal-load" style="--d:280ms" id="heroStats">
-          <div class="stat">
-            <span class="stat__value" data-stat="visits" data-suffix="+">0</span>
-            <span class="stat__label">Total visits</span>
-          </div>
-          <div class="stat">
-            <span class="stat__value" data-stat="games" data-suffix="">0</span>
-            <span class="stat__label">Games shipped</span>
-          </div>
-          <div class="stat">
-            <span class="stat__value" data-stat="favorites" data-suffix="+">0</span>
-            <span class="stat__label">Favorites</span>
-          </div>
-        </div>
+        <dl class="stats">
+          <div><dd data-stat="visits" data-suffix="+">0</dd><dt>Total visits</dt></div>
+          <div><dd data-stat="games">0</dd><dt>Games shipped</dt></div>
+          <div><dd data-stat="favorites" data-suffix="+">0</dd><dt>Favorites</dt></div>
+        </dl>
       </div>
     </section>
 
-    <!-- ================= ICON MARQUEE ================= -->
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee__track" id="marquee"></div>
-    </div>
+    <div class="marquee" aria-hidden="true"><div class="marquee__track" id="marquee"></div></div>
 
-    <!-- ================= ABOUT ================= -->
     <section class="section" id="about">
-      <div class="container">
+      <div class="wrap">
         <div class="about">
           <div class="about__copy reveal">
-            <span class="section__kicker">About us</span>
-            <h2 class="section__title" data-about-heading>Built by players, for players.</h2>
-            <div class="about__paragraphs" data-about-paragraphs></div>
+            <span class="kicker">About us</span>
+            <h2 data-about-heading></h2>
+            <div data-about-paragraphs></div>
           </div>
           <div class="pillars" id="pillars"></div>
         </div>
 
-        <div class="team">
-          <div class="section__head reveal">
-            <span class="section__kicker">The team</span>
-            <h2 class="section__title">Meet the people behind the games.</h2>
-          </div>
-          <div class="team__grid" id="team"></div>
+        <div class="block">
+          <div class="head reveal"><span class="kicker">The team</span><h2>Meet the people behind the games.</h2></div>
+          <div class="team" id="team"></div>
         </div>
 
-        <div class="partners">
-          <div class="section__head reveal">
-            <span class="section__kicker">Partners</span>
-            <h2 class="section__title">Creators we work with.</h2>
-          </div>
-          <div class="partners__grid" id="partners"></div>
+        <div class="block">
+          <div class="head reveal"><span class="kicker">Partners</span><h2>Creators we work with.</h2></div>
+          <div class="partners" id="partners"></div>
         </div>
       </div>
     </section>
 
-    <!-- ================= GAMES ================= -->
-    <section class="section section--games" id="games">
-      <div class="container">
-        <div class="section__head section__head--row reveal">
-          <div>
-            <span class="section__kicker">Our games</span>
-            <h2 class="section__title">Live on Roblox right now.</h2>
-          </div>
-          <div class="segmented" id="sort" role="group" aria-label="Sort games">
-            <button type="button" data-sort="playing" class="is-active">Most playing</button>
+    <section class="section" id="games">
+      <div class="wrap">
+        <div class="head head--row reveal">
+          <div><span class="kicker">Our games</span><h2>Live on Roblox right now.</h2></div>
+          <div class="sort" id="sort" role="group" aria-label="Sort games">
+            <button type="button" data-sort="playing">Most playing</button>
             <button type="button" data-sort="visits">Most visits</button>
             <button type="button" data-sort="newest">Newest</button>
           </div>
         </div>
-        <div class="games__grid" id="gamesGrid"></div>
+        <p class="notice" id="notice" role="status" hidden></p>
+        <div class="games" id="grid"></div>
       </div>
     </section>
 
-    <!-- ================= CONTACT ================= -->
-    <section class="section" id="contact">
-      <div class="container">
-        <div class="contact reveal">
-          <div class="contact__glow" aria-hidden="true"></div>
-          <img class="contact__logo" src="assets/logo-mark.png" alt="" width="661" height="390">
-          <span class="section__kicker">Contact</span>
-          <h2 class="section__title">Let's build something together.</h2>
-          <p class="section__text">Partnerships, collaborations, or just want to say hi? The fastest way to reach us is Discord.</p>
-          <div class="contact__actions">
-            <a class="btn btn--discord" href="#" data-discord target="_blank" rel="noopener">
-              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.27 5.33A16.4 16.4 0 0 0 15.2 4l-.2.4a15 15 0 0 1 3.7 1.9 13 13 0 0 0-13.4 0 15 15 0 0 1 3.7-1.9L8.8 4a16.4 16.4 0 0 0-4.07 1.33C2.1 9.2 1.4 12.98 1.75 16.7a16.5 16.5 0 0 0 5 2.53l1.06-1.45a10.7 10.7 0 0 1-1.68-.81l.4-.31a11.8 11.8 0 0 0 10.94 0l.4.31c-.54.32-1.1.6-1.68.81l1.06 1.45a16.5 16.5 0 0 0 5-2.53c.42-4.32-.7-8.06-2.98-11.37ZM8.68 14.4c-.98 0-1.8-.9-1.8-2.02s.8-2.02 1.8-2.02 1.8.91 1.8 2.02c0 1.12-.8 2.02-1.8 2.02Zm6.64 0c-.98 0-1.8-.9-1.8-2.02s.8-2.02 1.8-2.02 1.8.91 1.8 2.02c0 1.12-.8 2.02-1.8 2.02Z"/></svg>
-              Join the Discord server
-            </a>
-            <a class="btn btn--ghost" href="#" data-email hidden>
-              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm1 3.2V17h16V8.2l-8 5-8-5ZM4 7l8 5 8-5H4Z"/></svg>
-              <span data-email-text>Email us</span>
-            </a>
-            <a class="btn btn--ghost" href="#" data-group-link target="_blank" rel="noopener">
-              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.16 2 2 18.84 18.84 22 22 5.16 5.16 2Zm8.9 13.04-5.1-1.27 1.27-5.1 5.1 1.27-1.27 5.1Z"/></svg>
-              Roblox group
-            </a>
-          </div>
+    <section class="section contact" id="contact">
+      <div class="wrap contact__in reveal">
+        <div class="metal" id="metal" aria-hidden="true"></div>
+        <span class="kicker">Contact</span>
+        <h2>Let's build something together.</h2>
+        <p>Partnerships, collaborations, or just want to say hi? The fastest way to reach us is Discord.</p>
+        <div class="actions">
+          <a class="btn btn--discord" data-discord target="_blank" rel="noopener"><svg><use href="#i-discord"/></svg>Join the Discord server</a>
+          <a class="btn btn--ghost" data-email hidden><svg><use href="#i-mail"/></svg><span></span></a>
+          <a class="btn btn--ghost" data-group target="_blank" rel="noopener"><svg><use href="#i-roblox"/></svg>Roblox group</a>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- ================= FOOTER ================= -->
   <footer class="footer">
-    <div class="container footer__inner">
-      <div class="footer__brand">
-        <a class="brand" href="#home" aria-label="DuoCore home">
-          <img class="brand__mark" src="assets/logo-mark.png" alt="" width="661" height="390">
-          <span class="brand__name" data-studio-name>DuoCore</span>
-        </a>
-        <p class="footer__tag" data-hero-text></p>
+    <div class="wrap footer__in">
+      <div>
+        <a class="brand" href="#home" aria-label="DuoCore home"><img src="assets/logo-mark.png" alt="" width="661" height="390"><span data-name>DuoCore</span></a>
+        <p data-hero-text></p>
       </div>
-      <nav class="footer__links" aria-label="Footer">
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#games">Games</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <div class="footer__social">
-        <a href="#" data-discord target="_blank" rel="noopener" aria-label="Discord">
-          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.27 5.33A16.4 16.4 0 0 0 15.2 4l-.2.4a15 15 0 0 1 3.7 1.9 13 13 0 0 0-13.4 0 15 15 0 0 1 3.7-1.9L8.8 4a16.4 16.4 0 0 0-4.07 1.33C2.1 9.2 1.4 12.98 1.75 16.7a16.5 16.5 0 0 0 5 2.53l1.06-1.45a10.7 10.7 0 0 1-1.68-.81l.4-.31a11.8 11.8 0 0 0 10.94 0l.4.31c-.54.32-1.1.6-1.68.81l1.06 1.45a16.5 16.5 0 0 0 5-2.53c.42-4.32-.7-8.06-2.98-11.37ZM8.68 14.4c-.98 0-1.8-.9-1.8-2.02s.8-2.02 1.8-2.02 1.8.91 1.8 2.02c0 1.12-.8 2.02-1.8 2.02Zm6.64 0c-.98 0-1.8-.9-1.8-2.02s.8-2.02 1.8-2.02 1.8.91 1.8 2.02c0 1.12-.8 2.02-1.8 2.02Z"/></svg>
-        </a>
-        <a href="#" data-group-link target="_blank" rel="noopener" aria-label="Roblox group">
-          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.16 2 2 18.84 18.84 22 22 5.16 5.16 2Zm8.9 13.04-5.1-1.27 1.27-5.1 5.1 1.27-1.27 5.1Z"/></svg>
-        </a>
+      <nav aria-label="Footer"><a href="#home">Home</a><a href="#about">About</a><a href="#games">Games</a><a href="#contact">Contact</a></nav>
+      <div class="social">
+        <a data-discord target="_blank" rel="noopener" aria-label="Discord"><svg><use href="#i-discord"/></svg></a>
+        <a data-group target="_blank" rel="noopener" aria-label="Roblox group"><svg><use href="#i-roblox"/></svg></a>
       </div>
     </div>
-    <div class="container footer__bottom">
-      <span data-copyright>© 2026 DuoCore. All Rights Reserved.</span>
-      <a href="#" data-discord target="_blank" rel="noopener">discord.gg/Mq3B4D9yR</a>
-    </div>
+    <div class="wrap footer__end"><span data-copyright></span><a data-discord data-discord-text target="_blank" rel="noopener"></a></div>
   </footer>
 
-  <script src="js/config.js"></script>
-  <script src="data/snapshot.js"></script>
-  <script src="js/roblox.js"></script>
   <script src="js/vendor/lenis.min.js"></script>
-  <script src="js/app.js"></script>
+  <script type="module" src="js/app.js"></script>
 </body>
 </html>
