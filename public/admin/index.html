@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
 <title>Edit DuoCore</title><link rel="icon" href="/assets/favicon.png">
 <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
 <style>
@@ -24,19 +25,27 @@ li img { width: 3rem; height: 3rem; border-radius: .75rem; background: var(--pan
 li b { display: block; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } li small { color: var(--muted); font-size: .875rem; }
 li input { width: 13.125rem; height: 2.625rem; } .tools { display: flex; }
 .tools button { background: none; color: var(--muted); height: 2.625rem; padding: 0 .625rem; font-weight: 500; font-size: .9375rem; } .tools button:hover { color: var(--text); } .tools button:disabled { opacity: .25; cursor: default; }
-@media (max-width: 600px) { li { grid-template-columns: 3rem minmax(0, 1fr) auto; } li input { grid-column: 2/-1; grid-row: 2; width: 100%; } }
+@media (max-width: 600px) { li { grid-template-columns: 3rem minmax(0, 1fr) auto; } li > span:empty { display: none; } li input { grid-column: 2/-1; grid-row: 2; width: 100%; } }
+[hidden] { display: none !important; } header .plain { background: none; color: var(--muted); height: 2.625rem; padding: 0; font-weight: 500; font-size: .9375rem; } header .plain:hover { color: var(--text); }
+header #publish { height: 2.625rem; padding: 0 1.25rem; }
+#gate { padding-top: 14vh; max-width: 32rem; } #gate p { margin-bottom: 1.75rem; } #gate code { color: var(--text); font: inherit; font-weight: 600; user-select: all; }
+.button { display: inline-flex; align-items: center; height: 3rem; padding: 0 1.5rem; border-radius: 6.1875rem; font-weight: 600; text-decoration: none; background: #5865f2; color: #fff; }
+@media (max-width: 600px) { header { flex-wrap: wrap; gap: .5rem 1rem; } header #publish { margin-left: auto; } #status { order: 9; width: 100%; margin: 0; } #status:empty { display: none; } }
 </style>
 </head>
 <body><main>
-<header><img src="/assets/logo-mark.png" alt="DuoCore"><a href="/" target="_blank">View site</a><span id="status" role="status"></span></header>
+<header><img src="/assets/logo-mark.png" alt="DuoCore"><a href="/" target="_blank">View site</a><button class="plain" id="logout" hidden>Log out</button><span id="status" role="status"></span><button id="publish" hidden disabled>Publish</button></header>
+<section id="gate" hidden></section>
+<div id="editor" hidden>
 <h1>Paste a link. That's it.</h1>
-<p>Names, art, avatars, player counts and visits come from Roblox. Changes save as you make them.</p>
+<p>Names, art, avatars, player counts and visits come from Roblox. <span id="how">Changes save as you make them.</span></p>
 <div id="sections"></div>
+</div>
 </main>
 <script type="module">
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
-const get = async (u, o) => { const r = await fetch(u, o), d = await r.json(); if (!r.ok) throw new Error(d.error); return d; };
+const get = async (u, o) => { const r = await fetch(u, o), d = await r.json().catch(() => ({})); if (!r.ok) throw new Error(d.error ?? "The site isn't answering. Try again."); return d; };
 const idOf = (link) => Number(String(link).match(/(?:games|users)\/(\d+)/)?.[1] ?? link);
 const status = (t, bad) => { $("#status").textContent = t; $("#status").classList.toggle("bad", !!bad); };
 const SECTIONS = [
@@ -44,16 +53,60 @@ const SECTIONS = [
   { key: "team", title: "Team", kind: "person", label: "Roblox profile link or username", hint: "https://www.roblox.com/users/.../profile", role: true },
   { key: "partners", title: "Partners", kind: "person", label: "Roblox profile link or username", hint: "https://www.roblox.com/users/.../profile" },
 ];
-const content = await get("/content.json");
-const live = await get("/api/live").catch(() => get("/snapshot.json"));
-const games = new Map(live.games.map((g) => [g.placeId, g])), people = new Map(live.people.map((p) => [p.userId, p]));
+function gate(title, text, button) {
+  $("#gate").innerHTML = `<h1>${title}</h1><p>${text}</p>${button ? `<a class="button" href="/api/admin/login">${button}</a>` : ""}`;
+  $("#gate").hidden = false;
+}
+const logout = async () => { try { await get("/api/admin/logout", { method: "POST" }); dirty = false; location.href = "/admin/"; } catch (e) { status(e.message, true); } };
+$("#logout").addEventListener("click", logout);
 
+let local = false, content, sha, dirty = false, games, people;
+async function start() {
+  const me = await get("/api/admin/session");
+  local = !!me.local;
+  $("#logout").hidden = !me.user;
+  if (!me.user && !local) {
+    const failed = new URLSearchParams(location.search).get("login") === "failed";
+    return gate("DuoCore admin", failed ? "Discord login didn't finish. Try again." : "Log in to add or remove games and people.", "Log in with Discord");
+  }
+  if (!me.allowed) return gate("You're not an admin yet", `You're logged in as ${esc(me.user.name)}. Ask the site owner to add your Discord ID: <code>${esc(me.user.id)}</code>`);
+  ({ content, sha } = await get("/api/admin/content"));
+  const live = await get("/api/live").catch(() => get("/snapshot.json"));
+  games = new Map(live.games.map((g) => [g.placeId, g])); people = new Map(live.people.map((p) => [p.userId, p]));
+  if (!local) { $("#how").textContent = "Press Publish when you're done."; $("#publish").hidden = false; }
+  $("#editor").hidden = false;
+  build();
+}
+
+const send = () => get("/api/admin/content", { method: "PUT", headers: { "content-type": "application/json" }, body: JSON.stringify({ sha, games: content.games, team: content.team, partners: content.partners }) });
 let saving = Promise.resolve();
-const save = () => (saving = saving.then(async () => {
-  status("Saving");
-  try { await get("/api/content", { method: "PUT", headers: { "content-type": "application/json" }, body: JSON.stringify(content) }); status("Saved"); }
-  catch (e) { status(`Not saved: ${e.message}`, true); }
-}));
+function save() {
+  if (!local) { dirty = true; $("#publish").disabled = false; return status("Not published yet"); }
+  saving = saving.then(async () => {
+    status("Saving");
+    try { await send(); status("Saved"); } catch (e) { status(`Not saved: ${e.message}`, true); }
+  });
+}
+const lists = (c) => JSON.stringify([c.games, c.team, c.partners]);
+let round = 0;
+$("#publish").addEventListener("click", async () => {
+  const mine = ++round, before = lists(content);
+  $("#publish").disabled = true; status("Publishing");
+  let done;
+  try { done = await send(); } catch (e) { $("#publish").disabled = false; return status(`Not published: ${e.message}`, true); }
+  sha = done.sha;
+  if (lists(content) === before) dirty = false; else { $("#publish").disabled = false; }
+  if (!dirty) status("Saved. Updating the site");
+  // The site rebuilds after each save, so wait until the public copy matches.
+  for (let i = 0; i < 36; i++) {
+    const c = await get("/content.json", { cache: "no-store" }).catch(() => null);
+    if (mine !== round || dirty) return;
+    if (c && lists(c) === lists(done.content)) return status("Live on the site");
+    await new Promise((r) => setTimeout(r, 5000));
+  }
+  if (mine === round && !dirty) status("Saved, but the site hasn't updated yet. Check Netlify.", true);
+});
+addEventListener("beforeunload", (e) => { if (dirty) e.preventDefault(); });
 const linkOf = (x) => x.profile ?? x;
 
 function draw(s) {
@@ -67,7 +120,7 @@ function draw(s) {
       <div class="tools">${s.kind === "game" ? "" : `<button data-do="up" ${i ? "" : "disabled"} aria-label="Move ${esc(title)} up">Up</button>`}<button data-do="remove" aria-label="Remove ${esc(title)}">Remove</button></div></li>`;
   }).join("");
 }
-for (const s of SECTIONS) {
+function build() { for (const s of SECTIONS) {
   const el = document.createElement("section");
   el.id = s.key;
   el.innerHTML = `<h2>${s.title}</h2><form><label for="in-${s.key}">${s.label}</label><input id="in-${s.key}" placeholder="${s.hint}" autocomplete="off" required><button>Add</button><span class="err" role="alert"></span></form><ul></ul>`;
@@ -77,7 +130,7 @@ for (const s of SECTIONS) {
   form.addEventListener("submit", async (e) => {
     e.preventDefault(); err.textContent = ""; add.disabled = true; add.textContent = "Checking";
     try {
-      const r = await get(`/api/lookup?kind=${s.kind}&q=${encodeURIComponent(input.value)}`);
+      const r = await get(`/api/admin/lookup?kind=${s.kind}&q=${encodeURIComponent(input.value)}`);
       if (content[s.key].some((x) => idOf(linkOf(x)) === idOf(r.link))) throw new Error("That one is already on the list.");
       if (r.game) games.set(r.game.placeId, r.game); else people.set(r.person.userId, r.person);
       content[s.key].push(s.kind === "game" ? r.link : { profile: r.link, role: s.role ? "" : "Partner" });
@@ -93,6 +146,7 @@ for (const s of SECTIONS) {
     draw(s); save();
   });
   $("ul", el).addEventListener("change", (e) => { content[s.key][Number(e.target.closest("li").dataset.i)].role = e.target.value.trim(); save(); });
-}
+} }
+start().catch((e) => gate("The editor couldn't open", esc(e.message)));
 </script>
 </body></html>
